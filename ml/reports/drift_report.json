@@ -1,0 +1,45 @@
+{
+  "timestamp": "2026-03-15T16:45:02.164525",
+  "baseline_n": 3386,
+  "current_n": 1452,
+  "features": {
+    "amount": {
+      "psi": 0.0131,
+      "status": "\u2705 STABLE"
+    },
+    "hour_of_day": {
+      "psi": 0.0,
+      "status": "\u2705 STABLE"
+    },
+    "is_odd_hour": {
+      "psi": 0.0,
+      "status": "\u2705 STABLE"
+    },
+    "is_round_number": {
+      "psi": 0.0004,
+      "status": "\u2705 STABLE"
+    },
+    "is_large_amount": {
+      "psi": 0.0002,
+      "status": "\u2705 STABLE"
+    },
+    "amount_zscore": {
+      "psi": 0.0131,
+      "status": "\u2705 STABLE"
+    },
+    "avg_amount_7d": {
+      "psi": 0.0187,
+      "status": "\u2705 STABLE"
+    },
+    "tx_velocity": {
+      "psi": 17.0509,
+      "status": "\ud83d\udea8 RETRAIN"
+    },
+    "is_high_velocity": {
+      "psi": 0.3049,
+      "status": "\ud83d\udea8 RETRAIN"
+    }
+  },
+  "max_psi": 17.0509,
+  "verdict": "MODEL DRIFTED \u2014 retraining recommended"
+}
