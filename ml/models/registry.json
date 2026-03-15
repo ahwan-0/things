@@ -1,0 +1,26 @@
+{
+  "models": [
+    {
+      "version": "v1.0",
+      "trained_at": "2026-03-15T16:50:59.450364",
+      "roc_auc": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "features": [
+        "amount",
+        "hour_of_day",
+        "is_odd_hour",
+        "is_round_number",
+        "is_large_amount",
+        "amount_zscore",
+        "avg_amount_7d",
+        "tx_velocity",
+        "is_high_velocity"
+      ],
+      "model_path": "ml/models/xgboost_fraud.pkl",
+      "notes": "Initial model. XGBoost 200 estimators. Heuristic fraud labels. Velocity drift detected in PSI report.",
+      "status": "active"
+    }
+  ],
+  "active_version": "v1.0"
+}
