@@ -22,6 +22,7 @@ public class DatabaseConduit {
     @Autowired private UserRepository userRepository;
     @Autowired private TransactionRepository transactionRepository;
     @Autowired private IncentiveService incentiveService;
+    @Autowired private FraudClient fraudClient;
 
     public void save(UserRecord userRecord) {
         userRepository.save(userRecord);
@@ -54,9 +55,19 @@ public class DatabaseConduit {
 
         userRepository.save(sender);
         userRepository.save(recipient);
+        
+        int hour = java.time.LocalDateTime.now().getHour();
+        double fraudScore = fraudClient.getFraudScore(
+        amount.doubleValue(), hour, 0.0,
+        amount.doubleValue(), 0
+        );
+        if (fraudScore > 0.7) {
+        log.warn("FRAUD DETECTED — sender={} amount={} score={}", sender.getName(), amount, fraudScore);
+        }
         transactionRepository.save(new TransactionRecord(sender, recipient, amount, incentiveAmount));
 
         log.info("Transaction processed — sender={} recipient={} amount={} incentive={}",
             sender.getName(), recipient.getName(), amount, incentiveAmount);
     }
 }
+
